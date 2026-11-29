@@ -1,0 +1,8 @@
+{
+  "_note": "Synthetic contract settings for a fictional client. Not a real rate card or contract.",
+  "client": "Halden & Rowe Consulting (fictional)",
+  "contract_year": "2026",
+  "annual_allotment_units": 1500,
+  "report_month": "2026-10",
+  "run_rate_months": 3
+}

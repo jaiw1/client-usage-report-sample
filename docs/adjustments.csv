@@ -1,0 +1,3 @@
+adj_id,month,team,units,reason,finance_status
+CR-1,2026-10,Healthcare,-1.5,Call quality complaint,approved
+CR-2,2026-10,TMT,-1.0,Expert left early,pending

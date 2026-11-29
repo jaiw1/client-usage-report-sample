@@ -1,0 +1,369 @@
+{
+ "client": "Halden & Rowe Consulting (fictional)",
+ "report_month": "2026-10",
+ "allotment": 1500,
+ "months": [
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "monthly": {
+  "2025-11": {
+   "booked": 103.0,
+   "completed": 83.0,
+   "usage_units": 99.0,
+   "held": 0.0,
+   "cancelled_late": 8.0,
+   "cancelled_early": 9.0,
+   "expert_no_show": 3.0,
+   "completion_pct": 80.6,
+   "late_cancel_pct": 7.8
+  },
+  "2025-12": {
+   "booked": 105.0,
+   "completed": 88.0,
+   "usage_units": 107.5,
+   "held": 0.0,
+   "cancelled_early": 12.0,
+   "expert_no_show": 4.0,
+   "cancelled_late": 1.0,
+   "completion_pct": 83.8,
+   "late_cancel_pct": 1.0
+  },
+  "2026-01": {
+   "booked": 99.0,
+   "completed": 88.0,
+   "usage_units": 115.0,
+   "held": 0.0,
+   "cancelled_late": 3.0,
+   "cancelled_early": 6.0,
+   "expert_no_show": 2.0,
+   "completion_pct": 88.9,
+   "late_cancel_pct": 3.0
+  },
+  "2026-02": {
+   "booked": 107.0,
+   "completed": 88.0,
+   "usage_units": 116.0,
+   "held": 0.0,
+   "cancelled_early": 12.0,
+   "cancelled_late": 5.0,
+   "expert_no_show": 2.0,
+   "completion_pct": 82.2,
+   "late_cancel_pct": 4.7
+  },
+  "2026-03": {
+   "booked": 106.0,
+   "completed": 89.0,
+   "usage_units": 111.5,
+   "held": 0.0,
+   "cancelled_early": 8.0,
+   "expert_no_show": 5.0,
+   "cancelled_late": 4.0,
+   "completion_pct": 84.0,
+   "late_cancel_pct": 3.8
+  },
+  "2026-04": {
+   "booked": 115.0,
+   "completed": 96.0,
+   "usage_units": 125.0,
+   "held": 0.0,
+   "cancelled_early": 14.0,
+   "cancelled_late": 5.0,
+   "completion_pct": 83.5,
+   "late_cancel_pct": 4.3
+  },
+  "2026-05": {
+   "booked": 119.0,
+   "completed": 94.0,
+   "usage_units": 120.0,
+   "held": 0.0,
+   "cancelled_early": 16.0,
+   "expert_no_show": 3.0,
+   "cancelled_late": 6.0,
+   "completion_pct": 79.0,
+   "late_cancel_pct": 5.0
+  },
+  "2026-06": {
+   "booked": 122.0,
+   "cancelled_early": 15.0,
+   "usage_units": 123.0,
+   "held": 0.0,
+   "completed": 98.0,
+   "expert_no_show": 4.0,
+   "cancelled_late": 5.0,
+   "completion_pct": 80.3,
+   "late_cancel_pct": 4.1
+  },
+  "2026-07": {
+   "booked": 95.0,
+   "cancelled_early": 4.0,
+   "usage_units": 110.5,
+   "held": 0.0,
+   "completed": 86.0,
+   "expert_no_show": 2.0,
+   "cancelled_late": 3.0,
+   "completion_pct": 90.5,
+   "late_cancel_pct": 3.2
+  },
+  "2026-08": {
+   "booked": 104.0,
+   "completed": 91.0,
+   "usage_units": 111.0,
+   "held": 0.0,
+   "cancelled_early": 6.0,
+   "expert_no_show": 2.0,
+   "cancelled_late": 5.0,
+   "completion_pct": 87.5,
+   "late_cancel_pct": 4.8
+  },
+  "2026-09": {
+   "booked": 115.0,
+   "completed": 95.0,
+   "usage_units": 125.0,
+   "held": 0.0,
+   "cancelled_late": 5.0,
+   "cancelled_early": 11.0,
+   "expert_no_show": 4.0,
+   "completion_pct": 82.6,
+   "late_cancel_pct": 4.3
+  },
+  "2026-10": {
+   "booked": 109.0,
+   "cancelled_early": 13.0,
+   "usage_units": 104.0,
+   "held": 1.0,
+   "completed": 85.0,
+   "expert_no_show": 6.0,
+   "cancelled_late": 5.0,
+   "completion_pct": 78.0,
+   "late_cancel_pct": 4.6
+  }
+ },
+ "billable": {
+  "2025-11": 99.0,
+  "2025-12": 107.5,
+  "2026-01": 115.0,
+  "2026-02": 116.0,
+  "2026-03": 111.5,
+  "2026-04": 125.0,
+  "2026-05": 120.0,
+  "2026-06": 123.0,
+  "2026-07": 110.5,
+  "2026-08": 111.0,
+  "2026-09": 125.0,
+  "2026-10": 102.5
+ },
+ "ytd_units": 1159.5,
+ "pace_units": 1250.0,
+ "pace_pct": 92.8,
+ "run_rate": 112.83333333333333,
+ "projected": 1385.1666666666667,
+ "shortfall": 114.83333333333326,
+ "rm": {
+  "booked": 109.0,
+  "completed": 85.0,
+  "cancelled_late": 5.0,
+  "cancelled_early": 13.0,
+  "expert_no_show": 6.0,
+  "usage_units": 104.0,
+  "approved_credits": -1.5,
+  "billable_units": 102.5,
+  "pending_credits": [
+   {
+    "adj_id": "CR-2",
+    "team": "TMT",
+    "units": -1.0,
+    "reason": "Expert left early"
+   }
+  ]
+ },
+ "by_team": {
+  "Healthcare": 25.0,
+  "TMT": 22.5,
+  "Industrials": 15.0,
+  "Consumer": 5.5,
+  "Financial Services": 8.5,
+  "PE Diligence": 21.5,
+  "Unmapped": 6.0
+ },
+ "by_region": {
+  "Americas": 60.5,
+  "EMEA": 22.5,
+  "APAC": 21.0
+ },
+ "team_month": {
+  "Healthcare": [
+   25,
+   21,
+   24,
+   23,
+   23,
+   23,
+   25,
+   30,
+   22,
+   34,
+   33,
+   22
+  ],
+  "TMT": [
+   16,
+   24,
+   22,
+   20,
+   20,
+   23,
+   22,
+   22,
+   15,
+   14,
+   11,
+   19
+  ],
+  "Industrials": [
+   13,
+   12,
+   15,
+   11,
+   15,
+   17,
+   15,
+   12,
+   18,
+   14,
+   13,
+   11
+  ],
+  "Consumer": [
+   10,
+   13,
+   12,
+   10,
+   8,
+   9,
+   9,
+   11,
+   9,
+   10,
+   9,
+   5
+  ],
+  "Financial Services": [
+   13,
+   8,
+   8,
+   13,
+   12,
+   13,
+   11,
+   10,
+   9,
+   7,
+   12,
+   8
+  ],
+  "PE Diligence": [
+   6,
+   10,
+   7,
+   11,
+   11,
+   11,
+   12,
+   13,
+   13,
+   12,
+   17,
+   16
+  ]
+ },
+ "team_trend": {
+  "Healthcare": [
+   89,
+   77
+  ],
+  "TMT": [
+   44,
+   59
+  ],
+  "Industrials": [
+   38,
+   45
+  ],
+  "Consumer": [
+   24,
+   29
+  ],
+  "Financial Services": [
+   27,
+   30
+  ],
+  "PE Diligence": [
+   45,
+   38
+  ]
+ },
+ "region_trend": {
+  "Americas": [
+   155,
+   159
+  ],
+  "EMEA": [
+   53,
+   76
+  ],
+  "APAC": [
+   63,
+   43
+  ]
+ },
+ "apac_late_h1": [
+  4.8,
+  6,
+  124
+ ],
+ "apac_late_h2": [
+  10.8,
+  10,
+  93
+ ],
+ "dq": {
+  "raw_rows": 1301,
+  "duplicates_removed": 2,
+  "duplicate_ids": [
+   "HR-01197",
+   "HR-01196"
+  ],
+  "distinct_calls": 1299,
+  "held_zero_minutes": [
+   "HR-01220"
+  ],
+  "held_unit_if_confirmed": 1.0,
+  "unmapped_calls": 4,
+  "unmapped_units": 6.0,
+  "unmapped_projects": [
+   "P-NEW-105",
+   "P-NEW-111",
+   "P-NEW-134",
+   "P-NEW-138"
+  ]
+ },
+ "reconciliation": {
+  "team_sum_vs_usage": 0.0,
+  "region_sum_vs_usage": 0.0,
+  "status_sum_vs_booked": 0.0,
+  "billable_vs_usage_plus_credits": 0.0,
+  "ytd_vs_month_sum": 0.0,
+  "rows_vs_distinct_plus_dups": 0
+ }
+}

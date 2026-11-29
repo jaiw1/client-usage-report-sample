@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample client usage report · synthetic</title>
+<meta name="description" content="A two-page sample monthly usage report for a fictional consulting client, built from synthetic data with reconciled totals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter+Tight:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* Direction: a client-facing monthly statement. Serif headings, plain tables, teal for usage, grey for pace. Prints as two A4 pages. */
+:root{
+  --bg:#eceeed; --paper:#ffffff; --ink:#15202b; --ink-2:#5b6670; --rule:#d8dddb; --acc:#0f6e6e; --acc-2:#9cc7c4; --warn:#a4501b; --warn-bg:#fbefe6;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Inter Tight",-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"Roboto Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+.sheet{background:var(--paper);max-width:62rem;margin:1rem auto;padding:1.4rem 2rem 1.6rem}
+.synth{font-family:var(--mono);font-size:.72rem;color:var(--warn);margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.synth span{color:var(--ink-2)}
+.tools{display:flex;gap:1rem;font-size:.8rem}
+.tools a,.tools button{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.kick{font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
+h1{font-family:var(--serif);font-weight:600;font-size:2rem;line-height:1.12;margin:.25rem 0 .5rem;max-width:26ch}
+h2{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin:0 0 .4rem}
+.hero{display:grid;grid-template-columns:1fr;gap:1rem 2.5rem;align-items:start}
+@media(min-width:860px){.hero{grid-template-columns:3fr 2fr}}
+.pace{width:100%;height:auto;display:block;max-width:560px;font-family:var(--sans)}
+.pace .grid{stroke:var(--rule)} .pace .ax{font-size:11.5px;fill:var(--ink-2)}
+.pace .paceline{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:5 4}
+.pace .actual{fill:none;stroke:var(--acc);stroke-width:3} .pace .dot{fill:var(--acc)}
+.pace .proj{stroke:var(--acc);stroke-width:2;stroke-dasharray:2 4}
+.pace .lab{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px} .pace .lab.mut{fill:var(--ink-2);font-weight:400} .pace .lab.acc{fill:var(--acc)} .pace .lab.warn{fill:var(--warn)} .pace .lab.sm{font-size:11px;font-weight:400} .pace .gap{stroke:var(--warn);stroke-width:2}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.3rem 0 .8rem}
+.big div{border-top:3px solid var(--acc);padding-top:.3rem} .big div.g{border-color:var(--ink-2)}
+.big b{display:block;font-family:var(--serif);font-size:1.45rem;line-height:1.1}
+.big span{font-size:.76rem;color:var(--ink-2);line-height:1.25;display:block}
+.take{font-size:1rem;line-height:1.45;border-left:4px solid var(--acc);padding-left:.8rem;margin:0}
+.cap{font-size:.78rem;color:var(--ink-2);margin:.2rem 0 0}
+.cols{display:grid;grid-template-columns:1fr;gap:1.4rem 2.5rem}
+@media(min-width:860px){.cols{grid-template-columns:1.25fr 1fr}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:middle;padding:.38rem .45rem;border-bottom:1px solid var(--rule);font-size:.88rem}
+thead th{font-size:.7rem;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink);white-space:nowrap}
+tbody th{font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--acc);font-weight:600} .down{color:var(--warn);font-weight:600}
+tr.flag th,tr.flag td{background:var(--warn-bg)}
+.spark{display:inline-flex;align-items:flex-end;gap:2px;height:24px;width:96px}
+.spark i{display:block;flex:1;background:var(--acc-2)} .spark i:nth-last-child(-n+3){background:var(--acc)}
+.status{display:flex;height:16px;margin:.4rem 0 .3rem}
+.sb.completed{background:var(--acc)} .sb.cancelled_late{background:var(--warn)} .sb.cancelled_early{background:#c9cfd2} .sb.expert_no_show{background:#8e979e}
+.key{font-size:.76rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+.key i{display:inline-block;width:10px;height:10px;margin-right:.3rem;vertical-align:-1px}
+ol.tk{margin:.3rem 0 0;padding-left:1.2rem} ol.tk li{margin:.4rem 0}
+.recon td:last-child{font-family:var(--mono);font-size:.78rem}
+.note{font-size:.82rem;color:var(--ink-2)}
+.pg{font-family:var(--mono);font-size:.7rem;color:var(--ink-2);text-align:right;margin:.8rem 0 0}
+.scroll{overflow-x:auto}
+details{border-top:1px solid var(--rule)} details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:.8rem 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--ink-2)}
+details[open] summary::after{content:"−"}
+summary small{font-weight:400;color:var(--ink-2);margin-left:.5rem}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.in{padding:0 0 1.1rem} .in p{margin:.4rem 0 0} ul{margin:.4rem 0 0;padding-left:1.15rem} li{margin:.2rem 0}
+code{font-family:var(--mono);font-size:.82em}
+pre{font-family:var(--mono);font-size:.76rem;background:#f3f5f4;padding:.7rem .8rem;overflow-x:auto}
+footer{max-width:62rem;margin:0 auto;padding:.5rem 2rem 2rem;font-size:.8rem;color:var(--ink-2)}
+a{color:var(--acc);text-underline-offset:2px}
+@media(max-width:600px){
+  body{font-size:14.5px} .sheet{padding:1rem 1rem 1.2rem;margin:.5rem 0} footer{padding:.5rem 1rem 1.5rem}
+  h1{font-size:1.5rem} .big b{font-size:1.2rem} .take{font-size:.94rem}
+  .spark{width:64px}
+}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff;font-size:11px} .sheet{margin:0;padding:0;max-width:none;page-break-after:always}
+  .tools,.more,footer{display:none} .hero{grid-template-columns:3fr 2fr} .cols{grid-template-columns:1.25fr 1fr}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="sheet" aria-label="Page 1: summary">
+  <p class="synth"><span><b style="color:var(--warn)">SYNTHETIC SAMPLE</b> · fictional client, made-up usage and contract terms. No real client, Guidepoint or rate-card data.</span>
+    <span class="tools"><button type="button" onclick="window.print()">Print (2 pages)</button><a href="consultations.csv" download>Data (CSV)</a></span></p>
+  <div class="kick">Monthly usage report · Halden &amp; Rowe Consulting (fictional) · October 2026</div>
+  <h1>Will Halden &amp; Rowe use its 2026 units?</h1>
+  <div class="hero">
+    <figure style="margin:0">
+      <svg viewBox="0 0 400 250" class="pace" role="img" aria-label="Cumulative billable units in 2026 against the even pace to the 1,500-unit allotment, with a run-rate projection to December."><line x1="40" x2="388" y1="218.0" y2="218.0" class="grid"/><text x="34" y="222.0" class="ax" text-anchor="end">0</text><line x1="40" x2="388" y1="156.8" y2="156.8" class="grid"/><text x="34" y="160.8" class="ax" text-anchor="end">500</text><line x1="40" x2="388" y1="95.5" y2="95.5" class="grid"/><text x="34" y="99.5" class="ax" text-anchor="end">1,000</text><line x1="40" x2="388" y1="34.2" y2="34.2" class="grid"/><text x="34" y="38.2" class="ax" text-anchor="end">1,500</text><text x="40.0" y="235" class="ax" text-anchor="middle">Jan</text><text x="134.9" y="235" class="ax" text-anchor="middle">Apr</text><text x="229.8" y="235" class="ax" text-anchor="middle">Jul</text><text x="324.7" y="235" class="ax" text-anchor="middle">Oct</text><text x="388.0" y="235" class="ax" text-anchor="middle">Dec</text><line x1="40.0" y1="202.7" x2="388.0" y2="34.2" class="paceline"/><text x="388.0" y="26.2" class="lab mut" text-anchor="end">1,500 allotment</text><polyline points="40.0,203.9 71.6,189.7 103.3,176.0 134.9,160.7 166.5,146.0 198.2,131.0 229.8,117.4 261.5,103.8 293.1,88.5 324.7,76.0" class="actual"/><circle cx="40.0" cy="203.9" r="2.6" class="dot"/><circle cx="71.6" cy="189.7" r="2.6" class="dot"/><circle cx="103.3" cy="176.0" r="2.6" class="dot"/><circle cx="134.9" cy="160.7" r="2.6" class="dot"/><circle cx="166.5" cy="146.0" r="2.6" class="dot"/><circle cx="198.2" cy="131.0" r="2.6" class="dot"/><circle cx="229.8" cy="117.4" r="2.6" class="dot"/><circle cx="261.5" cy="103.8" r="2.6" class="dot"/><circle cx="293.1" cy="88.5" r="2.6" class="dot"/><circle cx="324.7" cy="76.0" r="2.6" class="dot"/><line x1="324.7" y1="76.0" x2="388.0" y2="48.3" class="proj"/><text x="388.0" y="68.3" class="lab acc" text-anchor="end">1,385</text><text x="388.0" y="82.3" class="lab acc sm" text-anchor="end">projected</text><text x="330.7" y="98.0" class="lab">1,159.5</text><text x="330.7" y="112.0" class="lab sm">used</text><line x1="317.7" x2="317.7" y1="64.9" y2="76.0" class="gap"/><line x1="313.7" x2="321.7" y1="64.9" y2="64.9" class="gap"/><text x="310.7" y="60.4" class="lab warn" text-anchor="end">90.5 behind pace</text></svg>
+      <p class="cap">Cumulative billable units in 2026. The dashed grey line is an even pace to the 1,500-unit allotment. The dotted teal line projects the last 3 months' average.</p>
+    </figure>
+    <div>
+      <div class="big">
+        <div><b>93%</b><span>of even pace (1,159.5 of 1,250)</span></div>
+        <div><b>1,385</b><span>projected by Dec at run rate</span></div>
+        <div class="g"><b>115</b><span>units likely unused</span></div>
+      </div>
+      <p class="take"><b>Takeaway:</b> usage is slightly behind pace. Growth in Healthcare and PE Diligence hasn't made up for lower TMT and EMEA usage since July. Unless usage picks up, about 115 units go unused. That's worth raising at the Q4 account review.</p>
+    </div>
+  </div>
+  <p class="pg">Page 1 of 2</p>
+</section>
+
+<section class="sheet" aria-label="Page 2: where usage comes from">
+  <p class="synth"><span><b style="color:var(--warn)">SYNTHETIC SAMPLE</b> · fictional client and data</span><span>Page 2 of 2</span></p>
+  <div class="cols">
+    <div>
+      <h2>Completed consultations by team</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Team</th><th>Nov–Oct</th><th class=num>Aug–Oct</th><th class=num>vs May–Jul</th><th class=num>Oct units</th></tr></thead>
+        <tbody><tr><th scope=row>Healthcare</th><td><span class="spark"><i style="height:74%" title="2025-11: 25"></i><i style="height:62%" title="2025-12: 21"></i><i style="height:71%" title="2026-01: 24"></i><i style="height:68%" title="2026-02: 23"></i><i style="height:68%" title="2026-03: 23"></i><i style="height:68%" title="2026-04: 23"></i><i style="height:74%" title="2026-05: 25"></i><i style="height:88%" title="2026-06: 30"></i><i style="height:65%" title="2026-07: 22"></i><i style="height:100%" title="2026-08: 34"></i><i style="height:97%" title="2026-09: 33"></i><i style="height:65%" title="2026-10: 22"></i></span></td><td class=num>89</td><td class="num up">+16%</td><td class=num>25</td></tr><tr><th scope=row>PE Diligence</th><td><span class="spark"><i style="height:18%" title="2025-11: 6"></i><i style="height:29%" title="2025-12: 10"></i><i style="height:21%" title="2026-01: 7"></i><i style="height:32%" title="2026-02: 11"></i><i style="height:32%" title="2026-03: 11"></i><i style="height:32%" title="2026-04: 11"></i><i style="height:35%" title="2026-05: 12"></i><i style="height:38%" title="2026-06: 13"></i><i style="height:38%" title="2026-07: 13"></i><i style="height:35%" title="2026-08: 12"></i><i style="height:50%" title="2026-09: 17"></i><i style="height:47%" title="2026-10: 16"></i></span></td><td class=num>45</td><td class="num up">+18%</td><td class=num>21.5</td></tr><tr><th scope=row>TMT</th><td><span class="spark"><i style="height:47%" title="2025-11: 16"></i><i style="height:71%" title="2025-12: 24"></i><i style="height:65%" title="2026-01: 22"></i><i style="height:59%" title="2026-02: 20"></i><i style="height:59%" title="2026-03: 20"></i><i style="height:68%" title="2026-04: 23"></i><i style="height:65%" title="2026-05: 22"></i><i style="height:65%" title="2026-06: 22"></i><i style="height:44%" title="2026-07: 15"></i><i style="height:41%" title="2026-08: 14"></i><i style="height:32%" title="2026-09: 11"></i><i style="height:56%" title="2026-10: 19"></i></span></td><td class=num>44</td><td class="num down">-25%</td><td class=num>22.5</td></tr><tr><th scope=row>Industrials</th><td><span class="spark"><i style="height:38%" title="2025-11: 13"></i><i style="height:35%" title="2025-12: 12"></i><i style="height:44%" title="2026-01: 15"></i><i style="height:32%" title="2026-02: 11"></i><i style="height:44%" title="2026-03: 15"></i><i style="height:50%" title="2026-04: 17"></i><i style="height:44%" title="2026-05: 15"></i><i style="height:35%" title="2026-06: 12"></i><i style="height:53%" title="2026-07: 18"></i><i style="height:41%" title="2026-08: 14"></i><i style="height:38%" title="2026-09: 13"></i><i style="height:32%" title="2026-10: 11"></i></span></td><td class=num>38</td><td class="num down">-16%</td><td class=num>15</td></tr><tr><th scope=row>Financial Services</th><td><span class="spark"><i style="height:38%" title="2025-11: 13"></i><i style="height:24%" title="2025-12: 8"></i><i style="height:24%" title="2026-01: 8"></i><i style="height:38%" title="2026-02: 13"></i><i style="height:35%" title="2026-03: 12"></i><i style="height:38%" title="2026-04: 13"></i><i style="height:32%" title="2026-05: 11"></i><i style="height:29%" title="2026-06: 10"></i><i style="height:26%" title="2026-07: 9"></i><i style="height:21%" title="2026-08: 7"></i><i style="height:35%" title="2026-09: 12"></i><i style="height:24%" title="2026-10: 8"></i></span></td><td class=num>27</td><td class="num ">-10%</td><td class=num>8.5</td></tr><tr><th scope=row>Consumer</th><td><span class="spark"><i style="height:29%" title="2025-11: 10"></i><i style="height:38%" title="2025-12: 13"></i><i style="height:35%" title="2026-01: 12"></i><i style="height:29%" title="2026-02: 10"></i><i style="height:24%" title="2026-03: 8"></i><i style="height:26%" title="2026-04: 9"></i><i style="height:26%" title="2026-05: 9"></i><i style="height:32%" title="2026-06: 11"></i><i style="height:26%" title="2026-07: 9"></i><i style="height:29%" title="2026-08: 10"></i><i style="height:26%" title="2026-09: 9"></i><i style="height:15%" title="2026-10: 5"></i></span></td><td class=num>24</td><td class="num down">-17%</td><td class=num>5.5</td></tr><tr class=flag><th scope=row>Unmapped (CRM)</th><td class=note>4 Oct calls, project not linked to a team</td><td class=num>–</td><td class=num>–</td><td class=num>6</td></tr></tbody>
+      </table></div>
+      <p class="cap">Bars show completed calls per month, with the last 3 months darker. Units are October usage before credits.</p>
+    </div>
+    <div>
+      <h2>October bookings, by outcome</h2>
+      <div class="status" role="img" aria-label="109 booked: 85 completed, 5 late cancels, 13 early cancels, 6 expert no-shows"><span class="sb completed" style="width:78.0%"></span><span class="sb cancelled_late" style="width:4.6%"></span><span class="sb cancelled_early" style="width:11.9%"></span><span class="sb expert_no_show" style="width:5.5%"></span></div>
+      <div class="key"><span><i style="background:var(--acc)"></i>85 completed</span><span><i style="background:var(--warn)"></i>5 late cancel</span><span><i style="background:#c9cfd2"></i>13 early cancel</span><span><i style="background:#8e979e"></i>6 expert no-show</span></div>
+      <p class="note">109 calls booked for October. Only completed calls and late cancels use units.</p>
+      <h2 style="margin-top:1rem">By region</h2>
+      <table>
+        <thead><tr><th>Region</th><th class=num>Oct units</th><th class=num>Aug–Oct calls</th><th class=num>vs May–Jul</th></tr></thead>
+        <tbody><tr><th scope=row>Americas</th><td class=num>60.5</td><td class=num>155</td><td class="num ">-3%</td></tr><tr><th scope=row>EMEA</th><td class=num>22.5</td><td class=num>53</td><td class="num down">-30%</td></tr><tr><th scope=row>APAC</th><td class=num>21</td><td class=num>63</td><td class="num ">+47%</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:1.2rem">
+    <div>
+      <h2>Three takeaways</h2>
+      <ol class="tk">
+        <li><b>The mix is shifting</b>: Healthcare and PE Diligence grew 16% and 18% in Aug–Oct against May–Jul, while TMT fell 25% (44 vs 59 completed calls).</li>
+        <li><b>EMEA has slowed</b>: 53 completed calls in Aug–Oct against 76 in May–Jul (-30%). Worth asking the EMEA leads whether projects moved or ended.</li>
+        <li><b>APAC late cancels doubled</b>: 10.8% of APAC bookings since July (10 of 93), against 4.8% in Jan–Jun. They use units without delivering a call. A scheduling reminder could help.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>October, reconciled</h2>
+      <table class="recon">
+        <tbody>
+          <tr><th scope=row>Usage units (completed + late cancels)</th><td class=num>104</td><td>= teams = regions</td></tr>
+          <tr><th scope=row>Approved credits</th><td class=num>-1.5</td><td>CR-1</td></tr>
+          <tr><th scope=row>Billable units</th><td class=num><b>102.5</b></td><td>to Finance</td></tr>
+          <tr><th scope=row>Pending credit (not applied)</th><td class=num>-1</td><td>CR-2</td></tr>
+          <tr><th scope=row>Held: completed, 0 min logged</th><td class=num>1 call</td><td>+1 if confirmed</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Before totals: 2 duplicate rows removed (1,301 rows → 1,299 calls).</p>
+    </div>
+  </div>
+  <p class="pg">Page 2 of 2</p>
+</section>
+
+<section class="sheet more" aria-label="Notes">
+  <details>
+    <summary><span>Definitions<small>units, statuses, denominators</small></span></summary>
+    <div class="in"><ul>
+      <li><b>Booked</b>: every distinct call with a call date in the month, whatever its outcome.</li>
+      <li><b>Completed</b>: the call happened. Units: 1 per hour in half-hour steps, minimum 1 (<b>synthetic contract term</b>).</li>
+      <li><b>Late cancel</b>: the client cancelled under 24 h before the call. 0.5 unit (synthetic term). <b>Early cancel</b> and <b>expert no-show</b>: 0 units.</li>
+      <li><b>Usage units</b> = completed units + late-cancel units. <b>Billable units</b> = usage units + Finance-approved credits.</li>
+      <li><b>Even pace</b> = allotment × months elapsed ÷ 12. <b>Projection</b> = units to date + last 3 months' average × months left.</li>
+      <li>Team and region trends count <b>completed calls</b>, not units, so a long call doesn't look like extra demand.</li>
+    </ul></div>
+  </details>
+  <details>
+    <summary><span>Data quality this month<small>what was fixed or held</small></span></summary>
+    <div class="in"><ul>
+      <li><b>2 duplicate call rows</b> (HR-01197, HR-01196) from a CRM re-sync were removed before any total.</li>
+      <li><b>4 October calls</b> sit on CRM projects not linked to a team (P-NEW-105, P-NEW-111, P-NEW-134, P-NEW-138). They are billed (6 units) and shown as "Unmapped" until the account team fixes the mapping.</li>
+      <li><b>1 completed call with 0 minutes</b> (HR-01220) is held out of billing until the duration is confirmed.</li>
+      <li><b>Credit CR-2</b> (Expert left early) is pending Finance approval, so it isn't applied.</li>
+    </ul></div>
+  </details>
+  <details>
+    <summary><span>Monthly refresh and Finance sign-off<small>proposed routine</small></span></summary>
+    <div class="in"><ol class="tk">
+      <li>Pull the month's calls and credit requests once the month has closed. Remove duplicate call IDs.</li>
+      <li>Run the checks: teams and regions add up to usage, outcomes add up to bookings, and months add up to year to date. Anything that doesn't tie stops the refresh.</li>
+      <li>List held calls, unmapped projects and pending credits for the account team.</li>
+      <li>Send billable units with the exceptions list to Finance. The invoice goes only after approval.</li>
+      <li>Publish this report to the client after sign-off. Unapproved credits are never shown as applied.</li>
+    </ol>
+    <p class="note">The steps are a proposal. This sample is built in Python from CSV files. No Excel or Power Query workbook was made for it.</p></div>
+  </details>
+  <details>
+    <summary><span>How it's built and checked<small>reproducible</small></span></summary>
+    <div class="in">
+<pre>python3 scripts/generate.py   # synthetic calls + credit requests (seed 23)
+python3 scripts/build.py      # dedupe, hold, aggregate, reconcile, render
+python3 scripts/verify.py     # recomputes every figure separately; exits 1 on any mismatch</pre>
+      <p class="note">Code and data: <a href="https://github.com/jaiw1/client-usage-report-sample">github.com/jaiw1/client-usage-report-sample</a>. Downloads: <a href="consultations.csv" download>consultations.csv</a>, <a href="adjustments.csv" download>adjustments.csv</a>.</p>
+    </div>
+  </details>
+</section>
+</main>
+<footer>
+  <p>Work sample by Jai Wadhwa · <a href="mailto:jai.w8a@gmail.com">jai.w8a@gmail.com</a>. The client, usage, contract terms and credits are all synthetic. Not affiliated with Guidepoint, and no real client or company data was used.</p>
+</footer>
+</body>
+</html>
